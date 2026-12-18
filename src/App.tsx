@@ -7,10 +7,10 @@ const BuilderPage = lazy(() => import('./pages/BuilderPage'));
 
 function BuilderFallback() {
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#111111]">
+    <div className="min-h-screen bg-canvas text-ink">
       <PrivacyBanner />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="border border-[#111111] bg-[#FFFFFF] p-6 text-sm font-medium text-[#111111]">
+        <div className="border border-ink bg-surface p-6 text-sm font-medium text-ink">
           Memuat pembuat surat...
         </div>
       </div>

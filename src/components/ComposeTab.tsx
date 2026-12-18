@@ -267,14 +267,14 @@ export function ComposeTab({
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 border border-[#111111] bg-[#FFFFFF] lg:hidden">
+      <div className="grid grid-cols-2 border border-ink bg-surface lg:hidden">
         <button
           type="button"
           onClick={() => setMobilePane('controls')}
           className={`flex h-10 items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
             mobilePane === 'controls'
-              ? 'bg-[#111111] text-white'
-              : 'bg-white text-[#111111]'
+              ? 'bg-ink text-on-solid'
+              : 'bg-surface text-ink'
           }`}
         >
           <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
@@ -283,10 +283,10 @@ export function ComposeTab({
         <button
           type="button"
           onClick={() => setMobilePane('preview')}
-          className={`flex h-10 items-center justify-center gap-2 border-l border-[#111111] text-xs font-semibold uppercase tracking-wider transition-colors ${
+          className={`flex h-10 items-center justify-center gap-2 border-l border-ink text-xs font-semibold uppercase tracking-wider transition-colors ${
             mobilePane === 'preview'
-              ? 'bg-[#111111] text-white'
-              : 'bg-white text-[#111111]'
+              ? 'bg-ink text-on-solid'
+              : 'bg-surface text-ink'
           }`}
         >
           <Eye className="h-4 w-4" aria-hidden="true" />
@@ -300,11 +300,11 @@ export function ComposeTab({
             mobilePane === 'controls' ? 'block' : 'hidden lg:block'
           }`}
         >
-          <div className="border border-[#111111] bg-[#FFFFFF] p-4 sm:p-6">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-[#111111]">
+          <div className="border border-ink bg-surface p-4 sm:p-6">
+            <h2 className="text-sm font-semibold font-display uppercase tracking-wider text-ink">
               1. Tanggal Patokan
             </h2>
-            <p className="mt-1 text-xs text-[#52524E]">
+            <p className="mt-1 text-xs text-ink-muted">
               Tanggal surat dan minggu rujukan untuk menghitung tanggal tiap mata
               kuliah otomatis
             </p>
@@ -314,28 +314,28 @@ export function ComposeTab({
                 aria-label="Tanggal Patokan"
                 value={safeReferenceDate}
                 onChange={(e) => handleReferenceDateChange(e.target.value)}
-                className="h-10 w-full border border-[#111111] bg-[#FFFFFF] px-3 text-sm text-[#111111] sm:w-48"
+                className="h-10 w-full border border-ink bg-surface px-3 text-sm text-ink sm:w-48"
               />
               <button
                 type="button"
                 onClick={() => setReferenceDate(getTodayIsoDate())}
-                className="h-10 border border-[#D4D4D0] bg-[#F7F6F2] px-3 text-xs font-medium text-[#111111] transition-colors hover:border-[#111111]"
+                className="h-10 border border-line bg-canvas px-3 text-xs font-medium text-ink transition-colors hover:border-ink"
               >
                 Hari Ini
               </button>
             </div>
-            <p className="mt-2 text-xs font-medium text-[#111111]">
+            <p className="mt-2 text-xs font-medium text-ink">
               Terbaca: {formatDayAndDateIndonesia(safeReferenceDate)}
             </p>
           </div>
 
-          <div className="border border-[#111111] bg-[#FFFFFF] p-4 sm:p-6">
+          <div className="border border-ink bg-surface p-4 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-[#111111]">
+                <h2 className="text-sm font-semibold font-display uppercase tracking-wider text-ink">
                   2. Pilih Mata Kuliah
                 </h2>
-                <p className="mt-1 text-xs text-[#52524E]">
+                <p className="mt-1 text-xs text-ink-muted">
                   Setiap mata kuliah yang dicentang menghasilkan satu halaman
                   surat resmi
                 </p>
@@ -345,7 +345,7 @@ export function ComposeTab({
                   <button
                     type="button"
                     onClick={handleSelectAllCourses}
-                    className="inline-flex h-8 items-center gap-1 border border-[#111111] px-2 text-xs font-medium text-[#111111] hover:bg-[#111111] hover:text-white"
+                    className="inline-flex h-8 items-center gap-1 border border-ink px-2 text-xs font-medium text-ink transition-colors hover:bg-canvas"
                   >
                     <CheckSquare className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Pilih Semua</span>
@@ -353,7 +353,7 @@ export function ComposeTab({
                   <button
                     type="button"
                     onClick={handleClearCourses}
-                    className="inline-flex h-8 items-center gap-1 border border-[#D4D4D0] px-2 text-xs font-medium text-[#52524E] hover:border-[#111111] hover:text-[#111111]"
+                    className="inline-flex h-8 items-center gap-1 border border-line px-2 text-xs font-medium text-ink-muted hover:border-ink hover:text-ink"
                   >
                     <Square className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Kosongkan</span>
@@ -363,11 +363,11 @@ export function ComposeTab({
             </div>
 
             {profile.courses.length === 0 ? (
-              <div className="mt-4 border border-dashed border-[#111111] bg-[#F7F6F2] p-4">
-                <p className="text-sm font-medium text-[#111111]">
+              <div className="mt-4 border border-dashed border-ink bg-canvas p-4">
+                <p className="text-sm font-medium text-ink">
                   Daftar mata kuliah masih kosong
                 </p>
-                <p className="mt-1 text-xs text-[#52524E]">
+                <p className="mt-1 text-xs text-ink-muted">
                   Muat data contoh untuk langsung mencoba atau isi jadwal kuliah
                   Anda sendiri
                 </p>
@@ -375,14 +375,14 @@ export function ComposeTab({
                   <button
                     type="button"
                     onClick={onLoadSample}
-                    className="h-10 border border-[#111111] bg-[#111111] px-4 text-xs font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-[#111111]"
+                    className="h-10 border border-accent bg-accent px-4 text-xs font-semibold font-display uppercase tracking-wider text-on-solid transition-colors hover:border-accent-hover hover:bg-accent-hover"
                   >
                     Muat Data Contoh
                   </button>
                   <button
                     type="button"
                     onClick={onOpenScheduleTab}
-                    className="h-10 border border-[#111111] bg-white px-4 text-xs font-semibold uppercase tracking-wider text-[#111111] hover:bg-[#F7F6F2]"
+                    className="h-10 border border-ink bg-surface px-4 text-xs font-semibold font-display uppercase tracking-wider text-ink hover:bg-canvas"
                   >
                     Isi Biodata & Jadwal
                   </button>
@@ -406,8 +406,8 @@ export function ComposeTab({
                       key={course.id}
                       className={`border p-3 transition-colors ${
                         isChecked
-                          ? 'border-[#111111] bg-[#F7F6F2]'
-                          : 'border-[#D4D4D0] bg-white'
+                          ? 'border-ink bg-canvas'
+                          : 'border-line bg-surface'
                       }`}
                     >
                       <label className="flex cursor-pointer items-start gap-3">
@@ -415,18 +415,18 @@ export function ComposeTab({
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => handleToggleCourse(course.id)}
-                          className="mt-0.5 h-4 w-4 shrink-0 accent-[#111111]"
+                          className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <span className="text-sm font-semibold text-[#111111]">
+                            <span className="text-sm font-semibold text-ink">
                               {course.namaMatkul}
                             </span>
-                            <span className="border border-[#D4D4D0] bg-white px-1.5 py-0.5 text-[11px] font-medium text-[#111111]">
+                            <span className="border border-line bg-surface px-1.5 py-0.5 text-[11px] font-medium text-ink">
                               {course.hari}
                             </span>
                           </div>
-                          <p className="mt-0.5 text-xs text-[#52524E]">
+                          <p className="mt-0.5 text-xs text-ink-muted">
                             {course.sapaanDosen} {course.namaDosen}
                             {course.jam ? `, ${course.jam}` : ''}
                             {course.ruang ? `, ${course.ruang}` : ''}
@@ -435,8 +435,8 @@ export function ComposeTab({
                       </label>
 
                       {isChecked ? (
-                        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#D4D4D0] pt-2 pl-7">
-                          <span className="text-xs text-[#52524E]">
+                        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-2 pl-7">
+                          <span className="text-xs text-ink-muted">
                             Tanggal izin:
                           </span>
                           <input
@@ -446,9 +446,9 @@ export function ComposeTab({
                             onChange={(e) =>
                               handleManualDateChange(course.id, e.target.value)
                             }
-                            className="h-8 border border-[#111111] bg-white px-2 text-xs text-[#111111]"
+                            className="h-8 border border-ink bg-surface px-2 text-xs text-ink"
                           />
-                          <span className="text-xs font-medium text-[#111111]">
+                          <span className="text-xs font-medium text-ink">
                             ({formatDateIndonesia(effectiveDate)})
                           </span>
                           {manualDate ? (
@@ -456,7 +456,7 @@ export function ComposeTab({
                               type="button"
                               onClick={() => handleResetManualDate(course.id)}
                               title="Kembalikan ke tanggal otomatis minggu patokan"
-                              className="inline-flex h-8 items-center gap-1 border border-[#D4D4D0] bg-white px-2 text-[11px] font-medium text-[#111111] hover:border-[#111111]"
+                              className="inline-flex h-8 items-center gap-1 border border-line bg-surface px-2 text-[11px] font-medium text-ink hover:border-ink"
                             >
                               <RotateCcw
                                 className="h-3 w-3"
@@ -474,11 +474,11 @@ export function ComposeTab({
             )}
           </div>
 
-          <div className="border border-[#111111] bg-[#FFFFFF] p-4 sm:p-6">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-[#111111]">
+          <div className="border border-ink bg-surface p-4 sm:p-6">
+            <h2 className="text-sm font-semibold font-display uppercase tracking-wider text-ink">
               3. Alasan Izin
             </h2>
-            <p className="mt-1 text-xs text-[#52524E]">
+            <p className="mt-1 text-xs text-ink-muted">
               Pilih preset cepat lalu sesuaikan isi kalimatnya sesuai kebutuhan
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -491,8 +491,8 @@ export function ComposeTab({
                     onClick={() => handleSelectReasonPreset(preset.id)}
                     className={`h-8 border px-3 text-xs font-medium transition-colors ${
                       active
-                        ? 'border-[#111111] bg-[#111111] text-white'
-                        : 'border-[#D4D4D0] bg-[#F7F6F2] text-[#111111] hover:border-[#111111]'
+                        ? 'border-ink bg-ink text-on-solid'
+                        : 'border-line bg-canvas text-ink hover:border-ink'
                     }`}
                   >
                     {preset.label}
@@ -509,33 +509,33 @@ export function ComposeTab({
                 setReasonText(e.target.value);
               }}
               placeholder="Tuliskan alasan ketidakhadiran secara singkat dan jelas"
-              className="mt-3 w-full border border-[#111111] bg-white p-3 text-sm text-[#111111]"
+              className="mt-3 w-full border border-ink bg-surface p-3 text-sm text-ink"
             />
           </div>
 
-          <div className="border border-[#111111] bg-[#FFFFFF] p-4 sm:p-6 space-y-4">
+          <div className="border border-ink bg-surface p-4 sm:p-6 space-y-4">
             <div>
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-[#111111]">
+              <h2 className="text-sm font-semibold font-display uppercase tracking-wider text-ink">
                 4. Opsi Surat & Tanda Tangan
               </h2>
-              <p className="mt-1 text-xs text-[#52524E]">
+              <p className="mt-1 text-xs text-ink-muted">
                 Jika gambar tanda tangan dikosongkan, surat menyediakan ruang
                 kosong untuk tanda tangan manual
               </p>
             </div>
 
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#111111]">
+              <p className="mb-2 text-xs font-semibold font-display uppercase tracking-wider text-ink">
                 Mode Tanda Tangan
               </p>
-              <div className="grid grid-cols-2 border border-[#111111]">
+              <div className="grid grid-cols-2 border border-ink">
                 <button
                   type="button"
                   onClick={() => setSignatureMode('student_only')}
                   className={`h-10 text-xs font-semibold transition-colors ${
                     signatureMode === 'student_only'
-                      ? 'bg-[#111111] text-white'
-                      : 'bg-white text-[#111111] hover:bg-[#F7F6F2]'
+                      ? 'bg-ink text-on-solid'
+                      : 'bg-surface text-ink hover:bg-canvas'
                   }`}
                 >
                   Mahasiswa Saja
@@ -543,10 +543,10 @@ export function ComposeTab({
                 <button
                   type="button"
                   onClick={() => setSignatureMode('student_and_guardian')}
-                  className={`h-10 border-l border-[#111111] text-xs font-semibold transition-colors ${
+                  className={`h-10 border-l border-ink text-xs font-semibold transition-colors ${
                     signatureMode === 'student_and_guardian'
-                      ? 'bg-[#111111] text-white'
-                      : 'bg-white text-[#111111] hover:bg-[#F7F6F2]'
+                      ? 'bg-ink text-on-solid'
+                      : 'bg-surface text-ink hover:bg-canvas'
                   }`}
                 >
                   Mahasiswa + Wali
@@ -554,33 +554,33 @@ export function ComposeTab({
               </div>
             </div>
 
-            <div className="space-y-3 border-t border-[#D4D4D0] pt-4">
+            <div className="space-y-3 border-t border-line pt-4">
               <label className="flex cursor-pointer items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#111111]">
+                <span className="text-xs font-semibold font-display uppercase tracking-wider text-ink">
                   Sertakan Lampiran di PDF
                 </span>
                 <input
                   type="checkbox"
                   checked={includeLampiran}
                   onChange={(e) => setIncludeLampiran(e.target.checked)}
-                  className="h-4 w-4 accent-[#111111]"
+                  className="h-4 w-4 accent-ink"
                 />
               </label>
 
               {includeLampiran ? (
                 <div className="space-y-3">
                   <div>
-                    <p className="mb-2 text-xs font-medium text-[#52524E]">
+                    <p className="mb-2 text-xs font-medium text-ink-muted">
                       Tata Letak Lampiran
                     </p>
-                    <div className="grid grid-cols-2 border border-[#111111]">
+                    <div className="grid grid-cols-2 border border-ink">
                       <button
                         type="button"
                         onClick={() => setAttachmentLayout('inline')}
                         className={`h-9 text-xs font-medium transition-colors ${
                           attachmentLayout === 'inline'
-                            ? 'bg-[#111111] text-white'
-                            : 'bg-white text-[#111111] hover:bg-[#F7F6F2]'
+                            ? 'bg-ink text-on-solid'
+                            : 'bg-surface text-ink hover:bg-canvas'
                         }`}
                       >
                         Gabung 1 Halaman
@@ -588,10 +588,10 @@ export function ComposeTab({
                       <button
                         type="button"
                         onClick={() => setAttachmentLayout('separate_page')}
-                        className={`h-9 border-l border-[#111111] text-xs font-medium transition-colors ${
+                        className={`h-9 border-l border-ink text-xs font-medium transition-colors ${
                           attachmentLayout === 'separate_page'
-                            ? 'bg-[#111111] text-white'
-                            : 'bg-white text-[#111111] hover:bg-[#F7F6F2]'
+                            ? 'bg-ink text-on-solid'
+                            : 'bg-surface text-ink hover:bg-canvas'
                         }`}
                       >
                         Halaman Terpisah
@@ -602,7 +602,7 @@ export function ComposeTab({
                   <div>
                     <label
                       htmlFor="lampiran-label"
-                      className="mb-1 block text-xs font-medium text-[#52524E]"
+                      className="mb-1 block text-xs font-medium text-ink-muted"
                     >
                       Judul Keterangan Lampiran
                     </label>
@@ -616,7 +616,7 @@ export function ComposeTab({
                           lampiranLabel: e.target.value,
                         }))
                       }
-                      className="h-9 w-full border border-[#111111] bg-white px-3 text-xs text-[#111111]"
+                      className="h-9 w-full border border-ink bg-surface px-3 text-xs text-ink"
                     />
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {ATTACHMENT_LABEL_PRESETS.map((preset) => (
@@ -629,7 +629,7 @@ export function ComposeTab({
                               lampiranLabel: preset,
                             }))
                           }
-                          className="border border-[#D4D4D0] bg-[#F7F6F2] px-2 py-1 text-[11px] text-[#111111] hover:border-[#111111]"
+                          className="border border-line bg-canvas px-2 py-1 text-[11px] text-ink hover:border-ink"
                         >
                           {preset.replace('Lampiran: ', '')}
                         </button>
@@ -640,7 +640,7 @@ export function ComposeTab({
               ) : null}
             </div>
 
-            <div className="space-y-3 border-t border-[#D4D4D0] pt-4">
+            <div className="space-y-3 border-t border-line pt-4">
               <ImageUploadField
                 label="TTD Mahasiswa (Opsional)"
                 helperText="PNG latar transparan, JPG, atau WebP maksimal 5 MB"
@@ -689,13 +689,13 @@ export function ComposeTab({
             </div>
           </div>
 
-          <div className="border border-[#111111] bg-[#FFFFFF] p-4 sm:p-6">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-[#111111]">
+          <div className="border border-ink bg-surface p-4 sm:p-6">
+            <h2 className="text-sm font-semibold font-display uppercase tracking-wider text-ink">
               5. Unduh Dokumen
             </h2>
 
             {missingStudentFields.length > 0 ? (
-              <div className="mt-3 flex items-start gap-2 border border-[#B91C1C] bg-[#FEF2F2] p-3 text-xs text-[#B91C1C]">
+              <div className="mt-3 flex items-start gap-2 border border-danger bg-danger-subtle p-3 text-xs text-danger">
                 <AlertCircle
                   className="mt-0.5 h-4 w-4 shrink-0"
                   aria-hidden="true"
@@ -716,7 +716,7 @@ export function ComposeTab({
             ) : null}
 
             {exportError ? (
-              <div className="mt-3 flex items-start gap-2 border border-[#B91C1C] bg-[#FEF2F2] p-3 text-xs text-[#B91C1C]">
+              <div className="mt-3 flex items-start gap-2 border border-danger bg-danger-subtle p-3 text-xs text-danger">
                 <AlertCircle
                   className="mt-0.5 h-4 w-4 shrink-0"
                   aria-hidden="true"
@@ -730,7 +730,7 @@ export function ComposeTab({
                 type="button"
                 disabled={!canExport}
                 onClick={handleDownloadCombinedPdf}
-                className="flex h-12 items-center justify-center gap-2 border border-[#111111] bg-[#111111] px-4 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-[#111111] disabled:cursor-not-allowed disabled:border-[#D4D4D0] disabled:bg-[#EAE8E1] disabled:text-[#52524E]"
+                className="flex h-12 items-center justify-center gap-2 border border-accent bg-accent px-4 text-xs font-semibold font-display uppercase tracking-wider text-on-solid transition-colors hover:border-accent-hover hover:bg-accent-hover disabled:cursor-not-allowed disabled:border-line disabled:bg-subtle disabled:text-ink-muted"
               >
                 {isExporting === 'pdf' ? (
                   <>
@@ -752,7 +752,7 @@ export function ComposeTab({
                 type="button"
                 disabled={!canExport}
                 onClick={handleDownloadZip}
-                className="flex h-12 items-center justify-center gap-2 border border-[#111111] bg-white px-4 text-xs font-semibold uppercase tracking-wider text-[#111111] transition-colors hover:bg-[#111111] hover:text-white disabled:cursor-not-allowed disabled:border-[#D4D4D0] disabled:bg-[#F7F6F2] disabled:text-[#52524E]"
+                className="flex h-12 items-center justify-center gap-2 border border-ink bg-surface px-4 text-xs font-semibold font-display uppercase tracking-wider text-ink transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:border-line disabled:bg-canvas disabled:text-ink-muted"
               >
                 <FileArchive className="h-4 w-4" aria-hidden="true" />
                 <span>
@@ -763,7 +763,7 @@ export function ComposeTab({
               </button>
             </div>
 
-            <p className="mt-3 text-xs text-[#52524E]">
+            <p className="mt-3 text-xs text-ink-muted">
               {letters.length > 0
                 ? `${letters.length} surat siap diunduh sebagai PDF vektor A4`
                 : 'Centang minimal satu mata kuliah untuk mengaktifkan tombol unduh'}
@@ -778,10 +778,10 @@ export function ComposeTab({
         >
           <div className="lg:sticky lg:top-6">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-[#111111]">
+              <h2 className="text-sm font-semibold font-display uppercase tracking-wider text-ink">
                 Pratinjau Kertas A4
               </h2>
-              <span className="text-xs text-[#52524E]">
+              <span className="text-xs text-ink-muted">
                 {letters.length > 0
                   ? `${letters.length} mata kuliah dipilih`
                   : 'Belum ada pilihan'}

@@ -126,13 +126,13 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#111111]">
-      <header className="sticky top-0 z-20 border-b border-[#111111] bg-[#FFFFFF]">
+    <div className="min-h-screen bg-canvas text-ink">
+      <header className="sticky top-0 z-20 bg-surface">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="text-base font-bold tracking-tight text-[#111111] sm:text-lg"
+            className="font-brand text-2xl text-accent sm:text-3xl"
           >
             {SITE_NAME}
           </a>
@@ -144,28 +144,28 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             <a
               href="#cara-kerja"
               onClick={(e) => handleLinkClick(e, '/#cara-kerja')}
-              className="hidden text-xs font-semibold uppercase tracking-wider text-[#52524E] transition-colors hover:text-[#111111] sm:inline-block"
+              className="hidden text-xs font-semibold font-display uppercase tracking-wider text-ink-muted transition-colors hover:text-ink sm:inline-block"
             >
               Cara Kerja
             </a>
             <a
               href="#privasi"
               onClick={(e) => handleLinkClick(e, '/#privasi')}
-              className="hidden text-xs font-semibold uppercase tracking-wider text-[#52524E] transition-colors hover:text-[#111111] sm:inline-block"
+              className="hidden text-xs font-semibold font-display uppercase tracking-wider text-ink-muted transition-colors hover:text-ink sm:inline-block"
             >
               Privasi
             </a>
             <a
               href="#faq"
               onClick={(e) => handleLinkClick(e, '/#faq')}
-              className="hidden text-xs font-semibold uppercase tracking-wider text-[#52524E] transition-colors hover:text-[#111111] sm:inline-block"
+              className="hidden text-xs font-semibold font-display uppercase tracking-wider text-ink-muted transition-colors hover:text-ink sm:inline-block"
             >
               FAQ
             </a>
             <a
               href="/buat"
               onClick={(e) => handleLinkClick(e, '/buat')}
-              className="inline-flex h-10 items-center gap-2 border border-[#111111] bg-[#111111] px-4 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-[#111111]"
+              className="inline-flex h-10 items-center gap-2 border border-accent bg-accent px-4 text-xs font-semibold font-display uppercase tracking-wider text-on-solid transition-colors hover:border-accent-hover hover:bg-accent-hover"
             >
               <span>Buat Surat</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -175,13 +175,13 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       </header>
 
       <main>
-        <section className="border-b border-[#111111] bg-[#FFFFFF]">
+        <section className="bg-surface">
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:py-16">
             <div className="lg:col-span-6">
-              <h1 className="text-3xl font-bold leading-[1.15] tracking-tight text-[#111111] sm:text-5xl">
+              <h1 className="text-3xl font-bold leading-[1.15] tracking-tight text-ink sm:text-5xl">
                 Bikin surat izin kuliah rapi dalam 1 menit, langsung jadi PDF
               </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#52524E] sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
                 Isi jadwal kuliah sekali per semester, tinggal centang mata
                 kuliah, pilih tanggal dan alasan, lalu unduh PDF per dosen atau
                 1 file gabungan
@@ -191,7 +191,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 <a
                   href="/buat"
                   onClick={(e) => handleLinkClick(e, '/buat')}
-                  className="inline-flex h-12 items-center justify-center gap-2 border border-[#111111] bg-[#111111] px-6 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-[#111111]"
+                  className="inline-flex h-12 items-center justify-center gap-2 border border-accent bg-accent px-6 text-xs font-semibold font-display uppercase tracking-wider text-on-solid transition-colors hover:border-accent-hover hover:bg-accent-hover"
                 >
                   <span>Mulai Buat Surat</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -199,7 +199,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 <a
                   href="/buat?demo=1"
                   onClick={(e) => handleLinkClick(e, '/buat?demo=1')}
-                  className="inline-flex h-12 items-center justify-center border border-[#111111] bg-[#FFFFFF] px-6 text-xs font-semibold uppercase tracking-wider text-[#111111] transition-colors hover:bg-[#F7F6F2]"
+                  className="inline-flex h-12 items-center justify-center border border-ink bg-surface px-6 text-xs font-semibold font-display uppercase tracking-wider text-ink transition-colors hover:bg-canvas"
                 >
                   Coba Pakai Data Contoh
                 </a>
@@ -223,7 +223,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
 
         <section
           id="privasi"
-          className="border-b border-[#111111] bg-[#F7F6F2]"
+          className="bg-canvas"
         >
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
@@ -232,16 +232,16 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 return (
                   <div
                     key={item.title}
-                    className="border border-[#111111] bg-[#FFFFFF] p-6"
+                    className="border border-ink bg-surface p-6"
                   >
                     <Icon
-                      className="h-5 w-5 text-[#111111]"
+                      className="h-5 w-5 text-ink"
                       aria-hidden="true"
                     />
-                    <h2 className="mt-4 text-base font-bold text-[#111111]">
+                    <h2 className="mt-4 text-base font-bold text-ink">
                       {item.title}
                     </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-[#52524E]">
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                       {item.description}
                     </p>
                   </div>
@@ -253,10 +253,10 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
 
         <section
           id="cara-kerja"
-          className="border-b border-[#111111] bg-[#FFFFFF]"
+          className="bg-surface"
         >
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
-            <h2 className="text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               Cara Kerja
             </h2>
 
@@ -264,15 +264,15 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               {HOW_IT_WORKS_STEPS.map((step) => (
                 <div
                   key={step.number}
-                  className="border border-[#111111] bg-[#F7F6F2] p-6"
+                  className="border border-ink bg-canvas p-6"
                 >
-                  <span className="inline-block border border-[#111111] bg-[#111111] px-2.5 py-1 text-xs font-bold tracking-widest text-white">
+                  <span className="inline-block border border-ink bg-ink px-2.5 py-1 text-xs font-bold tracking-widest text-on-solid">
                     {step.number}
                   </span>
-                  <h3 className="mt-4 text-lg font-bold text-[#111111]">
+                  <h3 className="mt-4 text-lg font-bold text-ink">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#52524E]">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                     {step.description}
                   </p>
                 </div>
@@ -281,9 +281,9 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
           </div>
         </section>
 
-        <section className="border-b border-[#111111] bg-[#F7F6F2]">
+        <section className="bg-canvas">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
-            <h2 className="text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               Fitur Utama
             </h2>
 
@@ -291,12 +291,12 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               {KEY_FEATURES.map((feature) => (
                 <div
                   key={feature}
-                  className="flex items-start gap-3 border border-[#111111] bg-[#FFFFFF] p-6"
+                  className="flex items-start gap-3 border border-ink bg-surface p-6"
                 >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border border-[#111111] bg-[#111111] text-white">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border border-ink bg-ink text-on-solid">
                     <Check className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
-                  <p className="text-sm font-medium leading-relaxed text-[#111111] sm:text-base">
+                  <p className="text-sm font-medium leading-relaxed text-ink sm:text-base">
                     {feature}
                   </p>
                 </div>
@@ -305,23 +305,23 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
           </div>
         </section>
 
-        <section id="faq" className="border-b border-[#111111] bg-[#FFFFFF]">
+        <section id="faq" className="bg-surface">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
-            <h2 className="text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               Pertanyaan Umum
             </h2>
 
-            <div className="mt-8 divide-y divide-[#111111] border border-[#111111]">
+            <div className="mt-8 divide-y divide-ink border border-ink">
               {FAQ_ITEMS.map((item) => (
-                <details key={item.question} className="group bg-[#FFFFFF]">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 text-sm font-bold text-[#111111] sm:p-6 sm:text-base [&::-webkit-details-marker]:hidden">
+                <details key={item.question} className="group bg-surface">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 text-sm font-bold text-ink sm:p-6 sm:text-base [&::-webkit-details-marker]:hidden">
                     <span>{item.question}</span>
                     <ChevronDown
                       className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
                       aria-hidden="true"
                     />
                   </summary>
-                  <div className="border-t border-[#D4D4D0] bg-[#F7F6F2] p-4 text-sm leading-relaxed text-[#52524E] sm:p-6">
+                  <div className="border-t border-line bg-canvas p-4 text-sm leading-relaxed text-ink-muted sm:p-6">
                     {item.answer}
                   </div>
                 </details>
@@ -331,14 +331,14 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
         </section>
       </main>
 
-      <footer className="bg-[#111111] text-[#F7F6F2]">
+      <footer className="bg-subtle text-ink">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-          <div className="flex flex-col justify-between gap-6 border-b border-[#3A3A36] pb-10 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-6 border-b border-line pb-10 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+              <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
                 Siap bikin surat izin kuliah tanpa ribet atur format?
               </h2>
-              <p className="mt-2 text-sm text-[#D4D4D0]">
+              <p className="mt-2 text-sm text-ink-muted">
                 Semua diproses langsung di browser perangkatmu, gratis dan siap
                 pakai
               </p>
@@ -346,20 +346,22 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             <a
               href="/buat"
               onClick={(e) => handleLinkClick(e, '/buat')}
-              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 border border-white bg-white px-6 text-xs font-semibold uppercase tracking-wider text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 border border-accent bg-accent px-6 text-xs font-semibold font-display uppercase tracking-wider text-on-solid transition-colors hover:border-accent-hover hover:bg-accent-hover"
             >
               <span>Mulai Buat Surat</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 
-          <div className="mt-8 flex flex-col justify-between gap-3 text-xs text-[#D4D4D0] sm:flex-row sm:items-center">
-            <p>{SITE_NAME}, dibuat untuk mahasiswa Indonesia</p>
+          <div className="mt-8 flex flex-col justify-between gap-3 text-xs text-ink-muted sm:flex-row sm:items-center">
+            <p>
+              <span className="font-brand text-lg text-accent">{SITE_NAME}</span> dibuat untuk mahasiswa Indonesia
+            </p>
             <a
               href={REPO_URL}
               target="_blank"
               rel="noreferrer"
-              className="underline underline-offset-4 hover:text-white"
+              className="underline underline-offset-4 hover:text-ink"
             >
               Repository GitHub
             </a>

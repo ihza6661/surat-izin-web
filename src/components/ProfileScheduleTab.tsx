@@ -218,13 +218,13 @@ export function ProfileScheduleTab({
 
   return (
     <div className="space-y-6">
-      <div className="border border-[#111111] bg-[#FFFFFF] p-4 sm:p-6">
+      <div className="border border-ink bg-surface p-4 sm:p-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-[#111111]">
+            <h2 className="text-sm font-semibold font-display uppercase tracking-wider text-ink">
               Kelola Data & Backup
             </h2>
-            <p className="mt-1 text-xs text-[#52524E]">
+            <p className="mt-1 text-xs text-ink-muted">
               Biodata dan jadwal tersimpan otomatis di browser ini, ekspor JSON
               untuk backup per semester
             </p>
@@ -234,7 +234,7 @@ export function ProfileScheduleTab({
             <button
               type="button"
               onClick={onLoadSample}
-              className="inline-flex h-10 items-center gap-2 border border-[#111111] bg-[#111111] px-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-[#111111]"
+              className="inline-flex h-10 items-center gap-2 border border-accent bg-accent px-3 text-xs font-semibold font-display uppercase tracking-wider text-on-solid transition-colors hover:border-accent-hover hover:bg-accent-hover"
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Muat Data Contoh</span>
@@ -243,13 +243,13 @@ export function ProfileScheduleTab({
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex h-10 items-center gap-2 border border-[#111111] bg-white px-3 text-xs font-semibold uppercase tracking-wider text-[#111111] hover:bg-[#F7F6F2]"
+              className="inline-flex h-10 items-center gap-2 border border-ink bg-surface px-3 text-xs font-semibold font-display uppercase tracking-wider text-ink hover:bg-canvas"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Ekspor JSON</span>
             </button>
 
-            <label className="inline-flex h-10 cursor-pointer items-center gap-2 border border-[#111111] bg-white px-3 text-xs font-semibold uppercase tracking-wider text-[#111111] hover:bg-[#F7F6F2]">
+            <label className="inline-flex h-10 cursor-pointer items-center gap-2 border border-ink bg-surface px-3 text-xs font-semibold font-display uppercase tracking-wider text-ink hover:bg-canvas">
               <Upload className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Impor JSON</span>
               <input
@@ -264,7 +264,7 @@ export function ProfileScheduleTab({
             <button
               type="button"
               onClick={() => setConfirmingReset(true)}
-              className="inline-flex h-10 items-center gap-2 border border-[#B91C1C] bg-white px-3 text-xs font-semibold uppercase tracking-wider text-[#B91C1C] hover:bg-[#B91C1C] hover:text-white"
+              className="inline-flex h-10 items-center gap-2 border border-danger bg-surface px-3 text-xs font-semibold font-display uppercase tracking-wider text-danger transition-colors hover:bg-danger-subtle"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Reset Semua Data</span>
@@ -273,8 +273,8 @@ export function ProfileScheduleTab({
         </div>
 
         {confirmingReset ? (
-          <div className="mt-4 flex flex-col justify-between gap-3 border border-[#B91C1C] bg-[#FEF2F2] p-4 sm:flex-row sm:items-center">
-            <div className="flex items-start gap-2 text-xs text-[#B91C1C]">
+          <div className="mt-4 flex flex-col justify-between gap-3 border border-danger bg-danger-subtle p-4 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-2 text-xs text-danger">
               <AlertTriangle
                 className="mt-0.5 h-4 w-4 shrink-0"
                 aria-hidden="true"
@@ -294,14 +294,14 @@ export function ProfileScheduleTab({
               <button
                 type="button"
                 onClick={handleConfirmReset}
-                className="h-9 border border-[#B91C1C] bg-[#B91C1C] px-3 text-xs font-semibold uppercase tracking-wider text-white"
+                className="h-9 border border-danger bg-danger px-3 text-xs font-semibold font-display uppercase tracking-wider text-on-solid"
               >
                 Ya, Reset Semua
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmingReset(false)}
-                className="h-9 border border-[#111111] bg-white px-3 text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                className="h-9 border border-ink bg-surface px-3 text-xs font-semibold font-display uppercase tracking-wider text-ink"
               >
                 Batal
               </button>
@@ -312,15 +312,15 @@ export function ProfileScheduleTab({
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-5">
-          <div className="border border-[#111111] bg-[#FFFFFF] p-4 sm:p-6">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-[#111111]">
+          <div className="border border-ink bg-surface p-4 sm:p-6">
+            <h2 className="text-sm font-semibold font-display uppercase tracking-wider text-ink">
               Biodata Mahasiswa
             </h2>
             <div className="mt-4 space-y-4">
               <div>
                 <label
                   htmlFor="student-nama"
-                  className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                  className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                 >
                   Nama Lengkap *
                 </label>
@@ -330,7 +330,7 @@ export function ProfileScheduleTab({
                   value={profile.student.nama}
                   onChange={(e) => updateStudentField('nama', e.target.value)}
                   placeholder="Contoh: Budi Santoso"
-                  className="h-10 w-full border border-[#111111] bg-white px-3 text-sm text-[#111111]"
+                  className="h-10 w-full border border-ink bg-surface px-3 text-sm text-ink"
                 />
               </div>
 
@@ -338,7 +338,7 @@ export function ProfileScheduleTab({
                 <div>
                   <label
                     htmlFor="student-nim"
-                    className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                    className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                   >
                     NIM / NPM *
                   </label>
@@ -348,13 +348,13 @@ export function ProfileScheduleTab({
                     value={profile.student.nim}
                     onChange={(e) => updateStudentField('nim', e.target.value)}
                     placeholder="Contoh: 23051204088"
-                    className="h-10 w-full border border-[#111111] bg-white px-3 text-sm text-[#111111]"
+                    className="h-10 w-full border border-ink bg-surface px-3 text-sm text-ink"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="student-kota"
-                    className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                    className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                   >
                     Kota Surat
                   </label>
@@ -364,7 +364,7 @@ export function ProfileScheduleTab({
                     value={profile.student.kota}
                     onChange={(e) => updateStudentField('kota', e.target.value)}
                     placeholder="Contoh: Surabaya"
-                    className="h-10 w-full border border-[#111111] bg-white px-3 text-sm text-[#111111]"
+                    className="h-10 w-full border border-ink bg-surface px-3 text-sm text-ink"
                   />
                 </div>
               </div>
@@ -372,7 +372,7 @@ export function ProfileScheduleTab({
               <div>
                 <label
                   htmlFor="student-prodi"
-                  className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                  className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                 >
                   Program Studi *
                 </label>
@@ -382,14 +382,14 @@ export function ProfileScheduleTab({
                   value={profile.student.prodi}
                   onChange={(e) => updateStudentField('prodi', e.target.value)}
                   placeholder="Contoh: S1 Teknik Informatika"
-                  className="h-10 w-full border border-[#111111] bg-white px-3 text-sm text-[#111111]"
+                  className="h-10 w-full border border-ink bg-surface px-3 text-sm text-ink"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="student-semester"
-                  className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                  className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                 >
                   Semester / Kelas
                 </label>
@@ -401,7 +401,7 @@ export function ProfileScheduleTab({
                     updateStudentField('semesterAtauKelas', e.target.value)
                   }
                   placeholder="Contoh: Semester 5 / TI-5A"
-                  className="h-10 w-full border border-[#111111] bg-white px-3 text-sm text-[#111111]"
+                  className="h-10 w-full border border-ink bg-surface px-3 text-sm text-ink"
                 />
               </div>
 
@@ -409,7 +409,7 @@ export function ProfileScheduleTab({
                 <div>
                   <label
                     htmlFor="student-fakultas"
-                    className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                    className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                   >
                     Fakultas (Opsional)
                   </label>
@@ -421,13 +421,13 @@ export function ProfileScheduleTab({
                       updateStudentField('fakultas', e.target.value)
                     }
                     placeholder="Contoh: Fakultas Teknik"
-                    className="h-10 w-full border border-[#D4D4D0] bg-white px-3 text-sm text-[#111111]"
+                    className="h-10 w-full border border-line bg-surface px-3 text-sm text-ink"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="student-kampus"
-                    className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                    className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                   >
                     Kampus (Opsional)
                   </label>
@@ -439,25 +439,25 @@ export function ProfileScheduleTab({
                       updateStudentField('kampus', e.target.value)
                     }
                     placeholder="Contoh: Universitas Nusantara"
-                    className="h-10 w-full border border-[#D4D4D0] bg-white px-3 text-sm text-[#111111]"
+                    className="h-10 w-full border border-line bg-surface px-3 text-sm text-ink"
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="border border-[#111111] bg-[#FFFFFF] p-4 sm:p-6">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-[#111111]">
+          <div className="border border-ink bg-surface p-4 sm:p-6">
+            <h2 className="text-sm font-semibold font-display uppercase tracking-wider text-ink">
               Orang Tua / Wali
             </h2>
-            <p className="mt-1 text-xs text-[#52524E]">
+            <p className="mt-1 text-xs text-ink-muted">
               Digunakan saat mode tanda tangan Mahasiswa + Wali aktif
             </p>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="guardian-nama"
-                  className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                  className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                 >
                   Nama Wali
                 </label>
@@ -467,13 +467,13 @@ export function ProfileScheduleTab({
                   value={profile.guardian.nama}
                   onChange={(e) => updateGuardianField('nama', e.target.value)}
                   placeholder="Contoh: Slamet Santoso"
-                  className="h-10 w-full border border-[#111111] bg-white px-3 text-sm text-[#111111]"
+                  className="h-10 w-full border border-ink bg-surface px-3 text-sm text-ink"
                 />
               </div>
               <div>
                 <label
                   htmlFor="guardian-hubungan"
-                  className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                  className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                 >
                   Hubungan
                 </label>
@@ -485,7 +485,7 @@ export function ProfileScheduleTab({
                     updateGuardianField('hubungan', e.target.value)
                   }
                   placeholder="Contoh: Orang Tua / Wali"
-                  className="h-10 w-full border border-[#111111] bg-white px-3 text-sm text-[#111111]"
+                  className="h-10 w-full border border-ink bg-surface px-3 text-sm text-ink"
                 />
               </div>
             </div>
@@ -495,10 +495,10 @@ export function ProfileScheduleTab({
         <div className="space-y-6 lg:col-span-7">
           <form
             onSubmit={handleSaveCourse}
-            className="border border-[#111111] bg-[#FFFFFF] p-4 sm:p-6"
+            className="border border-ink bg-surface p-4 sm:p-6"
           >
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-[#111111]">
+              <h2 className="text-sm font-semibold font-display uppercase tracking-wider text-ink">
                 {editingCourseId
                   ? 'Ubah Mata Kuliah'
                   : 'Tambah Mata Kuliah & Dosen'}
@@ -507,7 +507,7 @@ export function ProfileScheduleTab({
                 <button
                   type="button"
                   onClick={handleCancelEdit}
-                  className="text-xs font-medium text-[#52524E] underline hover:text-[#111111]"
+                  className="text-xs font-medium text-ink-muted underline hover:text-ink"
                 >
                   Batalkan Ubah
                 </button>
@@ -518,7 +518,7 @@ export function ProfileScheduleTab({
               <div className="sm:col-span-7">
                 <label
                   htmlFor="course-matkul"
-                  className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                  className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                 >
                   Nama Mata Kuliah *
                 </label>
@@ -533,14 +533,14 @@ export function ProfileScheduleTab({
                     }))
                   }
                   placeholder="Contoh: Sistem Basis Data Lanjut"
-                  className="h-10 w-full border border-[#111111] bg-white px-3 text-sm text-[#111111]"
+                  className="h-10 w-full border border-ink bg-surface px-3 text-sm text-ink"
                 />
               </div>
 
               <div className="sm:col-span-5">
                 <label
                   htmlFor="course-hari"
-                  className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                  className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                 >
                   Hari Kuliah
                 </label>
@@ -553,7 +553,7 @@ export function ProfileScheduleTab({
                       hari: e.target.value as DayOfWeek,
                     }))
                   }
-                  className="h-10 w-full border border-[#111111] bg-white px-3 text-sm text-[#111111]"
+                  className="h-10 w-full border border-ink bg-surface px-3 text-sm text-ink"
                 >
                   {COURSE_DAYS.map((day) => (
                     <option key={day} value={day}>
@@ -566,7 +566,7 @@ export function ProfileScheduleTab({
               <div className="sm:col-span-3">
                 <label
                   htmlFor="course-sapaan"
-                  className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                  className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                 >
                   Sapaan
                 </label>
@@ -579,7 +579,7 @@ export function ProfileScheduleTab({
                       sapaanDosen: e.target.value as LecturerSalutation,
                     }))
                   }
-                  className="h-10 w-full border border-[#111111] bg-white px-3 text-sm text-[#111111]"
+                  className="h-10 w-full border border-ink bg-surface px-3 text-sm text-ink"
                 >
                   <option value="Bapak">Bapak</option>
                   <option value="Ibu">Ibu</option>
@@ -589,7 +589,7 @@ export function ProfileScheduleTab({
               <div className="sm:col-span-9">
                 <label
                   htmlFor="course-dosen"
-                  className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                  className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                 >
                   Nama Dosen Pengampu *
                 </label>
@@ -604,14 +604,14 @@ export function ProfileScheduleTab({
                     }))
                   }
                   placeholder="Contoh: Dr. Hendra Wijaya, M.Kom."
-                  className="h-10 w-full border border-[#111111] bg-white px-3 text-sm text-[#111111]"
+                  className="h-10 w-full border border-ink bg-surface px-3 text-sm text-ink"
                 />
               </div>
 
               <div className="sm:col-span-6">
                 <label
                   htmlFor="course-jam"
-                  className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                  className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                 >
                   Jam Kuliah
                 </label>
@@ -623,14 +623,14 @@ export function ProfileScheduleTab({
                     setCourseDraft((prev) => ({ ...prev, jam: e.target.value }))
                   }
                   placeholder="Contoh: 08:00 - 10:30 WIB"
-                  className="h-10 w-full border border-[#D4D4D0] bg-white px-3 text-sm text-[#111111]"
+                  className="h-10 w-full border border-line bg-surface px-3 text-sm text-ink"
                 />
               </div>
 
               <div className="sm:col-span-6">
                 <label
                   htmlFor="course-ruang"
-                  className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+                  className="mb-1 block text-xs font-semibold font-display uppercase tracking-wider text-ink"
                 >
                   Ruang
                 </label>
@@ -645,13 +645,13 @@ export function ProfileScheduleTab({
                     }))
                   }
                   placeholder="Contoh: Lab Komputer 2"
-                  className="h-10 w-full border border-[#D4D4D0] bg-white px-3 text-sm text-[#111111]"
+                  className="h-10 w-full border border-line bg-surface px-3 text-sm text-ink"
                 />
               </div>
             </div>
 
             {courseFormError ? (
-              <p className="mt-3 text-xs font-medium text-[#B91C1C]">
+              <p className="mt-3 text-xs font-medium text-danger">
                 {courseFormError}
               </p>
             ) : null}
@@ -659,7 +659,7 @@ export function ProfileScheduleTab({
             <div className="mt-4 flex flex-wrap gap-2">
               <button
                 type="submit"
-                className="inline-flex h-10 items-center gap-2 border border-[#111111] bg-[#111111] px-4 text-xs font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-[#111111]"
+                className="inline-flex h-10 items-center gap-2 border border-accent bg-accent px-4 text-xs font-semibold font-display uppercase tracking-wider text-on-solid transition-colors hover:border-accent-hover hover:bg-accent-hover"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span>
@@ -672,7 +672,7 @@ export function ProfileScheduleTab({
                 <button
                   type="button"
                   onClick={handleCancelEdit}
-                  className="h-10 border border-[#D4D4D0] bg-white px-4 text-xs font-semibold uppercase tracking-wider text-[#111111] hover:border-[#111111]"
+                  className="h-10 border border-line bg-surface px-4 text-xs font-semibold font-display uppercase tracking-wider text-ink hover:border-ink"
                 >
                   Batal
                 </button>
@@ -680,35 +680,35 @@ export function ProfileScheduleTab({
             </div>
           </form>
 
-          <div className="border border-[#111111] bg-[#FFFFFF] p-4 sm:p-6">
+          <div className="border border-ink bg-surface p-4 sm:p-6">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-[#111111]">
+              <h2 className="text-sm font-semibold font-display uppercase tracking-wider text-ink">
                 Daftar Mata Kuliah ({profile.courses.length})
               </h2>
             </div>
 
             {profile.courses.length === 0 ? (
-              <p className="mt-4 border border-dashed border-[#D4D4D0] bg-[#F7F6F2] p-4 text-xs text-[#52524E]">
+              <p className="mt-4 border border-dashed border-line bg-canvas p-4 text-xs text-ink-muted">
                 Belum ada mata kuliah tersimpan, tambahkan melalui formulir di
                 atas atau muat data contoh
               </p>
             ) : (
-              <div className="mt-4 divide-y divide-[#D4D4D0] border border-[#D4D4D0]">
+              <div className="mt-4 divide-y divide-line border border-line">
                 {profile.courses.map((course) => (
                   <div
                     key={course.id}
-                    className="flex flex-col justify-between gap-3 bg-white p-3 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-3 bg-surface p-3 sm:flex-row sm:items-center"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="border border-[#111111] bg-[#F7F6F2] px-1.5 py-0.5 text-[11px] font-semibold uppercase">
+                        <span className="border border-ink bg-canvas px-1.5 py-0.5 text-[11px] font-semibold font-display uppercase">
                           {course.hari}
                         </span>
-                        <h3 className="text-sm font-semibold text-[#111111]">
+                        <h3 className="text-sm font-semibold text-ink">
                           {course.namaMatkul}
                         </h3>
                       </div>
-                      <p className="mt-1 text-xs text-[#52524E]">
+                      <p className="mt-1 text-xs text-ink-muted">
                         {course.sapaanDosen} {course.namaDosen}
                         {course.jam ? `, ${course.jam}` : ''}
                         {course.ruang ? `, ${course.ruang}` : ''}
@@ -719,7 +719,7 @@ export function ProfileScheduleTab({
                       <button
                         type="button"
                         onClick={() => handleEditCourse(course)}
-                        className="inline-flex h-8 items-center gap-1 border border-[#111111] bg-white px-2.5 text-xs font-medium text-[#111111] hover:bg-[#111111] hover:text-white"
+                        className="inline-flex h-8 items-center gap-1 border border-ink bg-surface px-2.5 text-xs font-medium text-ink transition-colors hover:bg-canvas"
                       >
                         <Pencil className="h-3 w-3" aria-hidden="true" />
                         <span>Ubah</span>
@@ -727,7 +727,7 @@ export function ProfileScheduleTab({
                       <button
                         type="button"
                         onClick={() => handleDeleteCourse(course.id)}
-                        className="inline-flex h-8 items-center gap-1 border border-[#B91C1C] bg-white px-2.5 text-xs font-medium text-[#B91C1C] hover:bg-[#B91C1C] hover:text-white"
+                        className="inline-flex h-8 items-center gap-1 border border-danger bg-surface px-2.5 text-xs font-medium text-danger transition-colors hover:bg-danger-subtle"
                       >
                         <Trash2 className="h-3 w-3" aria-hidden="true" />
                         <span>Hapus</span>

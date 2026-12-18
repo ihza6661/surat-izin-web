@@ -38,7 +38,7 @@ export function LetterPreview({
           <button
             type="button"
             onClick={onOpenScheduleTab}
-            className="mt-4 h-10 border border-[#111111] bg-[#111111] px-4 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-[#111111]"
+            className="mt-4 h-10 border border-accent bg-accent px-4 text-xs font-semibold font-display uppercase tracking-wider text-on-solid transition-colors hover:border-accent-hover hover:bg-accent-hover"
           >
             Buka Biodata & Jadwal
           </button>

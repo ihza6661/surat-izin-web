@@ -1,27 +1,90 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --bg-canvas: #f7f6f2;
-    --bg-surface: #ffffff;
-    --ink-primary: #111111;
-    --ink-secondary: #52524e;
-    --border-strong: #111111;
-    --border-subtle: #d4d4d0;
-    --accent-danger: #b91c1c;
-  }
+@font-face {
+  font-family: 'Pixeboy';
+  src: url('./assets/fonts/pixeboy.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
+@font-face {
+  font-family: 'Endless';
+  src: url('./assets/fonts/endless.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================
+   Design tokens, 2 layer:
+   1. Primitive (--p-*)  : nilai mentah palet, jangan dipakai langsung di komponen
+   2. Semantic (--color-*): peran warna, dipakai lewat utility Tailwind
+      (bg-canvas, text-ink-muted, border-line, bg-accent, dst)
+   Palet sama dengan ihza2027 (Warm Cream + Indigo accent).
+   ============================================================ */
+
+:root {
+  /* Primitive */
+  --p-cream-100: #EDE9DE;
+  --p-cream-200: #EDE9DE;
+  --p-cream-300: #EDE9DE;
+  --p-cream-400: #D9D5C8;
+  --p-ink-900: #1D1B18;
+  --p-ink-900-76: rgba(29, 27, 24, 0.76);
+  --p-ink-900-12: rgba(29, 27, 24, 0.12);
+  --p-ink-0: #FFFFFF;
+  --p-indigo-500: #524DF5;
+  --p-indigo-600: #413CE0;
+  --p-red-700: #B91C1C;
+  --p-red-50: #FEF2F2;
+  --p-cream-200-20: rgba(242, 239, 230, 0.2);
+}
+
+@theme inline {
+  --font-brand: 'Pixeboy', ui-monospace, monospace;
+  --font-display: 'Endless', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
+  /* Surface */
+  --color-canvas: var(--p-cream-200);        /* latar halaman, area tersier */
+  --color-surface: var(--p-cream-100);       /* card, header, input */
+  --color-subtle: var(--p-cream-300);        /* hover, disabled, blok redup */
+
+  /* Ink (teks & garis tegas) */
+  --color-ink: var(--p-ink-900);             /* teks utama, border tegas, tombol solid */
+  --color-ink-muted: var(--p-ink-900-76); /* paragraf, helper text */
+  --color-on-solid: var(--p-ink-0);          /* teks di atas bg-ink / bg-accent / bg-danger */
+
+  /* Border */
+  --color-line: var(--p-ink-900-12);         /* divider & border halus */
+
+  /* Accent (CTA, tab aktif) */
+  --color-accent: var(--p-indigo-500);
+  --color-accent-hover: var(--p-indigo-600);
+
+  /* Feedback */
+  --color-danger: var(--p-red-700);
+  --color-danger-subtle: var(--p-red-50);
+
+  /* Inverse (footer, banner gelap) */
+  --color-inverse: var(--p-ink-900);
+  --color-inverse-ink: var(--p-cream-200);
+  --color-inverse-muted: var(--p-cream-400);
+  --color-inverse-line: var(--p-cream-200-20);
+}
+
+@layer base {
   * {
     border-radius: 0 !important;
   }
 
   html,
   body {
-    background-color: var(--bg-canvas);
-    color: var(--ink-primary);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
     font-family:
-      'Inter',
-      'Plus Jakarta Sans',
+      'Geist Variable',
       ui-sans-serif,
       system-ui,
       -apple-system,
@@ -29,15 +92,27 @@
       'Segoe UI',
       sans-serif;
     -webkit-font-smoothing: antialiased;
+    font-synthesis-weight: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
   }
 
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible,
   button:focus-visible {
-    outline: 2px solid #111111;
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
+}
+
+.font-brand {
+  letter-spacing: 0.04em;
 }
 
 .font-serif-letter {

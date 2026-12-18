@@ -146,10 +146,10 @@ export default function BuilderPage({ isDemo, onNavigate }: BuilderPageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#111111]">
+    <div className="min-h-screen bg-canvas text-ink">
       <PrivacyBanner />
 
-      <header className="border-b border-[#111111] bg-[#FFFFFF]">
+      <header className="border-b border-ink bg-surface">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 py-6 sm:flex-row sm:items-end sm:px-6">
           <div>
             <a
@@ -158,24 +158,24 @@ export default function BuilderPage({ isDemo, onNavigate }: BuilderPageProps) {
                 e.preventDefault();
                 onNavigate('/');
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#52524E] transition-colors hover:text-[#111111]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold font-display uppercase tracking-wider text-ink-muted transition-colors hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Kembali ke Beranda</span>
             </a>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               <a
                 href="/"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/');
                 }}
-                className="hover:underline"
+                className="font-brand text-2xl text-accent hover:underline sm:text-3xl"
               >
                 {SITE_NAME}
               </a>
             </h1>
-            <p className="mt-1 text-sm text-[#52524E]">
+            <p className="mt-1 text-sm text-ink-muted">
               Buat surat izin resmi standar Indonesia ukuran A4 siap cetak dan
               kirim
             </p>
@@ -183,15 +183,15 @@ export default function BuilderPage({ isDemo, onNavigate }: BuilderPageProps) {
 
           <nav
             aria-label="Navigasi utama"
-            className="grid grid-cols-2 border border-[#111111] bg-[#FFFFFF] sm:flex"
+            className="grid grid-cols-2 border border-ink bg-surface sm:flex"
           >
             <button
               type="button"
               onClick={() => setActiveTab('compose')}
               className={`flex h-11 items-center justify-center gap-2 px-4 text-xs font-semibold uppercase tracking-wider transition-colors ${
                 activeTab === 'compose'
-                  ? 'bg-[#111111] text-white'
-                  : 'bg-white text-[#111111] hover:bg-[#F7F6F2]'
+                  ? 'bg-accent text-on-solid'
+                  : 'bg-surface text-ink hover:bg-canvas'
               }`}
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
@@ -200,10 +200,10 @@ export default function BuilderPage({ isDemo, onNavigate }: BuilderPageProps) {
             <button
               type="button"
               onClick={() => setActiveTab('profile')}
-              className={`flex h-11 items-center justify-center gap-2 border-l border-[#111111] px-4 text-xs font-semibold uppercase tracking-wider transition-colors ${
+              className={`flex h-11 items-center justify-center gap-2 border-l border-ink px-4 text-xs font-semibold uppercase tracking-wider transition-colors ${
                 activeTab === 'profile'
-                  ? 'bg-[#111111] text-white'
-                  : 'bg-white text-[#111111] hover:bg-[#F7F6F2]'
+                  ? 'bg-accent text-on-solid'
+                  : 'bg-surface text-ink hover:bg-canvas'
               }`}
             >
               <UserCog className="h-4 w-4" aria-hidden="true" />
@@ -215,8 +215,8 @@ export default function BuilderPage({ isDemo, onNavigate }: BuilderPageProps) {
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         {pendingDemoConfirm ? (
-          <div className="mb-6 flex flex-col justify-between gap-4 border border-[#111111] bg-[#FFFFFF] p-4 sm:flex-row sm:items-center">
-            <div className="flex items-start gap-2.5 text-xs text-[#111111]">
+          <div className="mb-6 flex flex-col justify-between gap-4 border border-ink bg-surface p-4 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-2.5 text-xs text-ink">
               <AlertTriangle
                 className="mt-0.5 h-4 w-4 shrink-0"
                 aria-hidden="true"
@@ -226,7 +226,7 @@ export default function BuilderPage({ isDemo, onNavigate }: BuilderPageProps) {
                   Mode contoh dibuka, tetapi sudah ada biodata atau jadwal
                   tersimpan di browser ini
                 </p>
-                <p className="mt-0.5 text-[#52524E]">
+                <p className="mt-0.5 text-ink-muted">
                   Timpa dengan data contoh Budi Santoso atau pertahankan data
                   yang sudah ada
                 </p>
@@ -236,14 +236,14 @@ export default function BuilderPage({ isDemo, onNavigate }: BuilderPageProps) {
               <button
                 type="button"
                 onClick={handleConfirmDemoOverwrite}
-                className="h-9 border border-[#111111] bg-[#111111] px-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-[#111111]"
+                className="h-9 border border-accent bg-accent px-3 text-xs font-semibold font-display uppercase tracking-wider text-on-solid transition-colors hover:border-accent-hover hover:bg-accent-hover"
               >
                 Ya, Muat Data Contoh
               </button>
               <button
                 type="button"
                 onClick={handleKeepExistingData}
-                className="h-9 border border-[#111111] bg-white px-3 text-xs font-semibold uppercase tracking-wider text-[#111111] hover:bg-[#F7F6F2]"
+                className="h-9 border border-ink bg-surface px-3 text-xs font-semibold font-display uppercase tracking-wider text-ink hover:bg-canvas"
               >
                 Pertahankan Data Saya
               </button>
@@ -256,8 +256,8 @@ export default function BuilderPage({ isDemo, onNavigate }: BuilderPageProps) {
             role="status"
             className={`mb-6 flex items-center justify-between gap-4 border px-4 py-3 text-xs font-medium ${
               toast.tone === 'error'
-                ? 'border-[#B91C1C] bg-[#FEF2F2] text-[#B91C1C]'
-                : 'border-[#111111] bg-[#FFFFFF] text-[#111111]'
+                ? 'border-danger bg-danger-subtle text-danger'
+                : 'border-ink bg-surface text-ink'
             }`}
           >
             <span>{toast.message}</span>

@@ -59,23 +59,23 @@ export function ImageUploadField({
   }
 
   return (
-    <div className="border border-[#D4D4D0] bg-[#FFFFFF] p-4">
+    <div className="border border-line bg-surface p-4">
       <div className="mb-2 flex items-start justify-between gap-2">
         <div>
           <label
             htmlFor={inputId}
-            className="block text-xs font-semibold uppercase tracking-wider text-[#111111]"
+            className="block text-xs font-semibold font-display uppercase tracking-wider text-ink"
           >
             {label}
           </label>
-          <p className="mt-1 text-xs text-[#52524E]">{helperText}</p>
+          <p className="mt-1 text-xs text-ink-muted">{helperText}</p>
         </div>
 
         {value ? (
           <button
             type="button"
             onClick={handleRemove}
-            className="inline-flex h-8 shrink-0 items-center gap-1 border border-[#B91C1C] px-2 text-xs font-medium text-[#B91C1C] transition-colors hover:bg-[#B91C1C] hover:text-white"
+            className="inline-flex h-8 shrink-0 items-center gap-1 border border-danger px-2 text-xs font-medium text-danger transition-colors hover:bg-danger-subtle"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Hapus</span>
@@ -84,7 +84,7 @@ export function ImageUploadField({
       </div>
 
       {value ? (
-        <div className="mt-2 flex items-center justify-between gap-4 border border-[#D4D4D0] bg-[#F7F6F2] p-2">
+        <div className="mt-2 flex items-center justify-between gap-4 border border-line bg-canvas p-2">
           <img
             src={value}
             alt={label}
@@ -92,7 +92,7 @@ export function ImageUploadField({
           />
           <label
             htmlFor={inputId}
-            className="cursor-pointer border border-[#111111] bg-white px-3 py-1.5 text-xs font-medium text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
+            className="cursor-pointer border border-ink bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-canvas"
           >
             Ganti Gambar
           </label>
@@ -100,7 +100,7 @@ export function ImageUploadField({
       ) : (
         <label
           htmlFor={inputId}
-          className="mt-2 flex h-12 cursor-pointer items-center justify-center gap-2 border border-dashed border-[#111111] bg-[#F7F6F2] px-4 text-xs font-medium text-[#111111] transition-colors hover:bg-[#EAE8E1]"
+          className="mt-2 flex h-12 cursor-pointer items-center justify-center gap-2 border border-dashed border-ink bg-canvas px-4 text-xs font-medium text-ink transition-colors hover:bg-subtle"
         >
           <Upload className="h-4 w-4" aria-hidden="true" />
           <span>{isProcessing ? 'Memproses gambar...' : 'Pilih File PNG, JPG, atau WebP'}</span>
@@ -118,7 +118,7 @@ export function ImageUploadField({
       />
 
       {error ? (
-        <p className="mt-2 text-xs font-medium text-[#B91C1C]">{error}</p>
+        <p className="mt-2 text-xs font-medium text-danger">{error}</p>
       ) : null}
     </div>
   );
